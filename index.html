@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Contract Expert | MAC's Insider Guidance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#002147',
+                        gold: '#B8860B',
+                        lightgold: '#F2E6CE',
+                        lightblue: '#E0F2FE',
+                        darkblue: '#001A36'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #002147 0%, #003a75 100%);
+        }
+        .section-divider {
+            border-top: 1px solid #e5e7eb;
+            margin: 4rem 0;
+        }
+        .chatbot-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+            flex-shrink: 0;
+            border: 2px solid white;
+        }
+        .typing-indicator {
+            display: flex;
+            padding: 8px 16px;
+            background-color: #e0f2fe;
+            border-radius: 18px;
+            align-items: center;
+            width: fit-content;
+            margin-bottom: 12px;
+        }
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #002147;
+            border-radius: 50%;
+            margin: 0 2px;
+            opacity: 0.6;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingAnimation {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+        .message img {
+            max-width: 250px;
+            border-radius: 50%;
+            margin-top: 8px;
+        }
+        .floating-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #002147;
+            background-image: linear-gradient(45deg, #002147, #003a75);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .floating-chatbot:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .chat-window {
+            position: fixed;
+            bottom: 10px;
+            right: 30px;
+            width: 400px;
+            height: 650px;
+            background-color: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .chat-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+        @media (max-width: 640px) {
+            .chat-window {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+                height: 80vh;
+                bottom: 20px;
+            }
+        }
+        .premium-header {
+            background-image: linear-gradient(to right, #002147, #003a75);
+        }
+        .user-message {
+            background-color: #B8860B;
+            color: #002147;
+            border-radius: 12px 12px 0 12px;
+        }
+        .bot-message {
+            background-color: #E0F2FE;
+            color: #002147;
+            border-radius: 12px 12px 12px 0;
+        }
+        .quick-reply-buttons {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+        }
+        .quick-reply-buttons::-webkit-scrollbar {
+            height: 8px;
+        }
+        .quick-reply-buttons::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .quick-reply-buttons::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        .quick-reply-buttons::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+    <script>
+        // Right-click নিষ্ক্রিয় করতে
+        document.addEventListener('contextmenu', (event) => event.preventDefault());
+
+        // কীবোর্ড শর্টকাট নিষ্ক্রিয় করতে
+        document.addEventListener('keydown', (event) => {
+            if (
+                (event.ctrlKey && event.key === 's') || // Ctrl+S
+                (event.ctrlKey && event.key === 'u') || // Ctrl+U
+                (event.ctrlKey && event.key === 'c') || // Ctrl+C
+                (event.key === 'F12')                  // F12
+            ) {
+                event.preventDefault();
+                alert("This action is disabled on this website.");
+            }
+        });
+
+        // Address bar থেকে লিংক কপি প্রতিরোধ (Referrer কে হ্যান্ডল করা)
+        window.onload = () => {
+            if (window.location !== window.parent.location) {
+                window.parent.location = window.location;
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Hero Section -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-6 py-16">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Avoid the Top 3 Costly Government Contracting Mistakes</h1>
+                    <p class="text-xl mb-8">From 30 Years Inside the Government Review Process</p>
+                    <a href="#guide" class="bg-gold hover:bg-yellow-700 text-navy font-semibold py-3 px-8 rounded-lg transition duration-300 inline-block">Get Your Free Guide</a>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="bg-white p-6 rounded-xl shadow-lg max-w-md w-full">
+                        <h3 class="text-navy text-xl font-bold mb-4 text-center">Download Your Free Guide</h3>
+                        <p class="text-gray-600 mb-6 text-center">Plus get exclusive access to our webinar</p>
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 mb-2">Phone Number (Optional)</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <button type="submit" class="w-full bg-navy hover:bg-blue-900 text-white font-semibold py-3 px-4 rounded-lg transition duration-300">Get Instant Access</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Guide Content Section -->
+    <section id="guide" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-navy mb-2">The Top 3 Costly Government Contracting Mistakes</h2>
+                <p class="text-gray-600 mb-12">After three decades reviewing and approving contracts for various government agencies, I've seen the same critical errors derail countless bids.</p>
+                
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-navy mb-4">Mistake #1: The "Generic Technical Proposal" Trap</h3>
+                    <p class="text-gray-700 mb-4"><strong>What it is:</strong> Submitting a boilerplate technical proposal that fails to directly address the specific language, nuances, and unstated needs of the Request for Proposal (RFP) or Solicitation.</p>
+                    <p class="text-gray-700 mb-4"><strong>Why it's costly:</strong> Immediate disqualification or a significantly lower technical score, pushing you out of contention before your price is even considered.</p>
+                    <p class="text-gray-700 mb-4"><strong>Insider Tip:</strong> Every RFP is a conversation. Read between the lines. Tailor every single section of your technical proposal to the agency's explicit and implied requirements.</p>
+                </div>
+                
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-navy mb-4">Mistake #2: Pricing Precision & Contract Type Misunderstanding</h3>
+                    <p class="text-gray-700 mb-4"><strong>What it is:</strong> Failing to price the solicitation exactly as required, or misunderstanding the implications of the contract type.</p>
+                    <p class="text-gray-700 mb-4"><strong>Why it's costly:</strong> Pricing must be exact. Errors lead to immediate rejection for being "non-responsive," or trigger lengthy, costly negotiations that erode your profit margins.</p>
+                    <p class="text-gray-700 mb-4"><strong>Insider Tip:</strong> Treat your cost proposal with the same rigor as your technical solution. Ensure absolute consistency across all financial documents.</p>
+                </div>
+                
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-navy mb-4">Mistake #3: Neglecting Compliance & Scope Creep Pitfalls</h3>
+                    <p class="text-gray-700 mb-4"><strong>What it is:</strong> Overlooking or misinterpreting critical requirements detailed in the solicitation's compliance matrix.</p>
+                    <p class="text-gray-700 mb-4"><strong>Why it's costly:</strong> These are often pass/fail criteria. A single missed "shall" or formatting error can lead to your entire proposal being deemed non-compliant and rejected outright.</p>
+                    <p class="text-gray-700 mb-4"><strong>Insider Tip:</strong> Create your own detailed compliance checklist from the RFP. Don't just read it; dissect it. Assign specific team members to verify every single requirement.</p>
+                </div>
+                
+                <div class="bg-lightblue p-8 rounded-xl border-l-4 border-navy">
+                    <h3 class="text-2xl font-bold text-navy mb-4">Want to Dive Deeper?</h3>
+                    <p class="text-gray-700 mb-6">These are just the tip of the iceberg. My 30 years inside the government have revealed countless other strategies and pitfalls that can make or break your contracting success.</p>
+                    <a href="#" class="bg-navy hover:bg-blue-900 text-white font-semibold py-3 px-8 rounded-lg transition duration-300 inline-block">Claim Your Free Webinar Seat</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Chatbot -->
+    <div class="floating-chatbot" id="chatbot-trigger">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chat-window">
+        <div class="premium-header text-white p-4 flex items-center">
+            <!-- Bot avatar image in the header -->
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop&q=80" alt="MAC's Assistant" class="chatbot-avatar">
+            <div>
+                <h3 class="font-semibold">MAC's Assistant</h3>
+                <p class="text-xs text-gray-300">Government contract expert</p>
+            </div>
+            <button class="ml-auto text-white" id="close-chat">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="chat-messages flex-grow p-4 overflow-y-auto bg-gray-50" id="chat-messages">
+            <!-- Messages will be appended here -->
+        </div>
+        <div class="input-area p-4 border-t border-gray-200 bg-white">
+            <div class="quick-reply-buttons flex flex-wrap gap-2 mb-3" id="quick-reply-buttons">
+                <!-- Quick reply buttons will be appended here -->
+            </div>
+            <div class="flex items-center">
+                <textarea id="user-input" placeholder="Type your message..." rows="1" class="flex-grow border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gold resize-none"></textarea>
+                <button id="send-button" class="bg-gold text-navy rounded-lg p-2 ml-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const quickReplyButtonsContainer = document.getElementById('quick-reply-buttons');
+        const chatbotTrigger = document.getElementById('chatbot-trigger');
+        const chatWindow = document.getElementById('chat-window');
+        const closeChat = document.getElementById('close-chat');
+        // Bot avatar image URL
+        const botAvatarUrl = "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop&q=80";
+
+        // Chat state variables
+        let conversationState = 'start';
+        let qualificationAnswers = {};
+        let currentQuestionIndex = 0;
+        let isTyping = false;
+        
+        // Gemini API Key (do not expose this in production)
+        const API_KEY = ""; // This will be automatically populated by the environment
+
+        // Function to call the Gemini API
+        async function callGeminiAPI(prompt, systemInstruction = null) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined
+            };
+
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            const candidate = result.candidates?.[0];
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                return candidate.content.parts[0].text;
+            }
+            return "Sorry, I couldn't find an answer to that.";
+        }
+
+        // FAQ database
+        const faqs = {
+            "What is SAM.gov?": {
+                answer: "SAM.gov (System for Award Management) is the primary government system for entities to register to do business with the U.S. government, find contract opportunities, and more.",
+                // Image has been added
+                image: "https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            "What is the FAR?": {
+                answer: "The Federal Acquisition Regulation (FAR) is the primary regulation for use by all executive agencies in their acquisition of supplies and services with appropriated funds. It's the rulebook for government contracting.",
+                // Image has been added
+                image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            "What types of contracts does MAC specialize in?": {
+                answer: "MAC specializes in navigating complex government contract types, particularly Firm-Fixed Price (F-F-P), Cost-Reimbursement, Time & Materials (T&M), and Labor Hour (LH) contracts, ensuring you understand the risks and requirements.",
+                // Image has been added
+                image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            "How can MAC help with proposal writing?": {
+                answer: "MAC provides insider insights on technical proposal writing, helping you avoid common pitfalls like generic submissions and ensuring your proposal directly addresses agency needs.",
+                // Image has been added
+                image: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            "How can MAC help with pricing?": {
+                answer: "MAC offers expert guidance on precise cost proposal documentation, understanding contract types, and avoiding common pricing errors that lead to disqualification or reduced profits.",
+                // Image has been added
+                image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            },
+            "What about compliance?": {
+                answer: "MAC helps you navigate the 'small print' of compliance matrices, Section L, and Section M, ensuring your submissions are fully compliant and avoid outright rejection. We also advise on managing scope in personal services contracts.",
+                // Image has been added
+                image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            }
+        };
+
+        // Qualification questions
+        const qualificationQuestions = [
+            {
+                id: 'goal',
+                question: "To help me understand if a consultation with MAC is the right fit, could you tell me your primary goal with government contracting?",
+                options: ["Win my first contract", "Improve proposal success", "Ensure compliance", "Manage current contracts", "Other (type below)"]
+            },
+            {
+                id: 'revenue',
+                question: "What is the approximate annual revenue of your business?",
+                options: ["Under $1M", "$1M - $5M", "$5M - $25M", "Over $25M"]
+            },
+            {
+                id: 'active',
+                question: "Are you currently bidding on or actively managing government contracts?",
+                options: ["Yes, actively bidding/managing", "No, just exploring/starting out"]
+            },
+            {
+                id: 'area',
+                question: "What specific area of government contracting are you seeking assistance with?",
+                options: ["Proposal Writing (Technical)", "Cost/Price Proposals", "Contract Compliance", "Negotiation/Strategy", "Post-Award Management", "Other (type below)"]
+            }
+        ];
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            if (isTyping) return;
+            
+            isTyping = true;
+            const typingElement = document.createElement('div');
+            typingElement.classList.add('typing-indicator');
+            typingElement.innerHTML = `
+                <img src="${botAvatarUrl}" alt="MAC's Assistant" class="chatbot-avatar">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            chatMessages.appendChild(typingElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            return typingElement;
+        }
+
+        // Remove typing indicator
+        function removeTypingIndicator(typingElement) {
+            if (typingElement && typingElement.parentNode) {
+                typingElement.parentNode.removeChild(typingElement);
+            }
+            isTyping = false;
+        }
+
+        // Add message to chat
+        function addMessage(text, sender, imageUrl = null) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender);
+            
+            if (sender === 'bot') {
+                messageElement.innerHTML = `
+                    <div class="flex items-start mb-3">
+                        <img src="${botAvatarUrl}" alt="MAC's Assistant" class="chatbot-avatar">
+                        <div class="flex-1">
+                            <div class="p-3 bot-message">
+                                ${text}
+                                <!-- Condition to add an image -->
+                                ${imageUrl ? `<img src="${imageUrl}" alt="Related image">` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageElement.innerHTML = `
+                    <div class="flex justify-end mb-3">
+                        <div class="p-3 max-w-xs user-message">
+                            ${text}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Simulate typing and then show message
+        function addMessageWithTyping(text, sender, imageUrl = null, delay = 1000) {
+            const typingElement = showTypingIndicator();
+            
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    removeTypingIndicator(typingElement);
+                    addMessage(text, sender, imageUrl);
+                    resolve();
+                }, delay + Math.random() * 1000);
+            });
+        }
+
+        // Show quick reply buttons
+        function showQuickReplies(options) {
+            quickReplyButtonsContainer.innerHTML = '';
+
+            options.forEach(option => {
+                const button = document.createElement('button');
+                button.classList.add('bg-lightgold', 'hover:bg-gold', 'text-navy', 'text-sm', 'font-medium', 'py-2', 'px-4', 'rounded-lg', 'transition', 'duration-200', 'flex-shrink-0');
+                button.textContent = option;
+                button.onclick = () => handleUserInput(option, true);
+                quickReplyButtonsContainer.appendChild(button);
+            });
+            quickReplyButtonsContainer.classList.remove('hidden');
+        }
+
+        // Hide quick reply buttons
+        function hideQuickReplies() {
+            quickReplyButtonsContainer.innerHTML = '';
+            quickReplyButtonsContainer.classList.add('hidden');
+        }
+
+        // Handle user input
+        async function handleUserInput(message, isQuickReply = false) {
+            const userText = message.trim();
+            if (!userText) return;
+
+            addMessage(userText, 'user');
+            userInput.value = '';
+            
+            userInput.style.height = 'auto';
+
+            const lowerCaseText = userText.toLowerCase();
+
+            if (['hello', 'hi', 'how are you', 'hey', 'namaste'].some(greeting => lowerCaseText.includes(greeting))) {
+                await addMessageWithTyping("Hi there! How can I help you today?", 'bot');
+                showQuickReplies(["I have a question about government contracting.", "I'm interested in a consultation with MAC.", "Tell me more about the free ebook/webinar."]);
+                conversationState = 'start';
+                return;
+            }
+
+
+            switch (conversationState) {
+                case 'start':
+                    if (lowerCaseText.includes("question") || lowerCaseText.includes("faq")) {
+                        conversationState = 'faq_menu';
+                        const faqOptions = Object.keys(faqs);
+                        await addMessageWithTyping("Great! Here are some common questions I can answer:", 'bot');
+                        showQuickReplies(faqOptions.concat(["Something else (type below)", "Back to main menu"]));
+                    } else if (lowerCaseText.includes("consultation") || lowerCaseText.includes("talk to mac")) {
+                        conversationState = 'qualify';
+                        currentQuestionIndex = 0;
+                        await addMessageWithTyping(qualificationQuestions[currentQuestionIndex].question, 'bot');
+                        showQuickReplies(qualificationQuestions[currentQuestionIndex].options);
+                    } else if (lowerCaseText.includes("ebook") || lowerCaseText.includes("webinar") || lowerCaseText.includes("free guide")) {
+                        conversationState = 'start';
+                        await addMessageWithTyping("The free ebook 'Avoid the Top 3 Costly Government Contracting Mistakes' comes with a FREE seat to our exclusive webinar 'Mastering Government Submissions: Insider Secrets to Avoid Disqualification & Win More Contracts' (a $1500 value!). Simply fill out the form on the landing page to get both.", 'bot');
+                        showQuickReplies(["I have a question about government contracting.", "I'm interested in a consultation with MAC.", "Tell me more about the free ebook/webinar."]);
+                    } else {
+                        await addMessageWithTyping("I'm sorry, I didn't quite understand that. Please choose one of the options below or type 'question' or 'consultation'.", 'bot');
+                        showQuickReplies(["I have a question about government contracting.", "I'm interested in a consultation with MAC.", "Tell me more about the free ebook/webinar."]);
+                    }
+                    break;
+
+                case 'faq_menu':
+                    if (faqs[userText]) {
+                        // Sending image along with FAQ answer
+                        await addMessageWithTyping(faqs[userText].answer, 'bot', faqs[userText].image);
+                        await addMessageWithTyping("Is there anything else I can help you with?", 'bot');
+                        showQuickReplies(Object.keys(faqs).concat(["Something else (type below)", "Back to main menu"]));
+                    } else if (lowerCaseText.includes("something else")) {
+                        hideQuickReplies();
+                        await addMessageWithTyping("Please type your question, and I'll do my best to answer.", 'bot');
+                        conversationState = 'gemini_chat'; // Change state to use Gemini API
+                    } else if (lowerCaseText.includes("back to main menu")) {
+                        await addMessageWithTyping("No problem! How can I help you now?", 'bot');
+                        conversationState = 'start';
+                        showQuickReplies(["I have a question about government contracting.", "I'm interested in a consultation with MAC.", "Tell me more about the free ebook/webinar."]);
+                    } else {
+                        await addMessageWithTyping("I can answer questions about SAM.gov, FAR, contract types, proposal writing, pricing, and compliance. Please choose from the options or type 'something else'.", 'bot');
+                        showQuickReplies(Object.keys(faqs).concat(["Something else (type below)", "Back to main menu"]));
+                    }
+                    break;
+                
+                // New case to handle free-text queries using the Gemini API
+                case 'gemini_chat':
+                    await addMessageWithTyping("Thinking...", 'bot');
+                    
+                    const systemPrompt = "You are a helpful assistant for a government contracting firm named MAC. Your goal is to provide concise, factual, and professional information related to government contracting. If the user asks a personal question, politely decline to answer. Use a professional and encouraging tone.";
+                    const geminiResponse = await callGeminiAPI(userText, systemPrompt);
+                    
+                    await addMessageWithTyping(geminiResponse, 'bot');
+                    await addMessageWithTyping("Is there anything else I can help you with?", 'bot');
+                    showQuickReplies(Object.keys(faqs).concat(["Something else (type below)", "Back to main menu"]));
+                    conversationState = 'faq_menu'; // Return to the FAQ menu
+                    break;
+                
+                case 'qualify':
+                    qualificationAnswers[qualificationQuestions[currentQuestionIndex].id] = userText;
+                    currentQuestionIndex++;
+
+                    if (currentQuestionIndex < qualificationQuestions.length) {
+                        await addMessageWithTyping(qualificationQuestions[currentQuestionIndex].question, 'bot');
+                        showQuickReplies(qualificationQuestions[currentQuestionIndex].options);
+                    } else {
+                        hideQuickReplies();
+                        evaluateQualification();
+                    }
+                    break;
+            }
+        }
+        
+        // New function to generate a professional email using Gemini API
+        async function generateProfessionalEmail() {
+            const prompt = `Draft a professional and concise email to schedule a consultation. Use the following information about the client to personalize the email: 
+                            - Goal: ${qualificationAnswers.goal}
+                            - Annual Revenue: ${qualificationAnswers.revenue}
+                            - Bidding Status: ${qualificationAnswers.active}
+                            - Area of interest: ${qualificationAnswers.area}
+                            The email should be from the perspective of a MAC's assistant. Include a call to action to schedule a meeting. Do not add a subject line or a signature. Do not invent any names or contact information.`;
+            
+            const systemPrompt = "You are an AI assistant for a professional government contracting consulting firm named MAC. You are drafting a professional email to a potential client. Your tone should be polite, professional, and confident. The output must be the body of an email only, no subject line, no greeting, no salutation, no signature.";
+            
+            await addMessageWithTyping("Drafting a professional email based on your answers...", 'bot');
+            const emailDraft = await callGeminiAPI(prompt, systemPrompt);
+            await addMessageWithTyping(emailDraft, 'bot');
+            await addMessageWithTyping("You can copy and paste this draft into your email client.", 'bot');
+            
+            showQuickReplies(["I have another question", "Back to main menu"]);
+            conversationState = 'start';
+        }
+
+        // Evaluate qualification
+        async function evaluateQualification() {
+            const revenue = qualificationAnswers.revenue;
+            const active = qualificationAnswers.active;
+
+            if (revenue === "Under $1M" && active === "No, just exploring/starting out") {
+                await addMessageWithTyping("Based on your answers, our free ebook and webinar are likely the best starting point for you to build foundational knowledge. They are packed with valuable insights from MAC's 30 years of experience. Please fill out the form on the landing page to access them!", 'bot');
+                await addMessageWithTyping("Would you like to ask another question or go back to the main menu?", 'bot');
+                showQuickReplies(["I have a question about government contracting.", "Back to main menu"]);
+                conversationState = 'start';
+            } else {
+                // A specific image is used here
+                await addMessageWithTyping("Great! Based on your needs, a consultation with MAC would be highly beneficial. MAC provides tailored, insider guidance for businesses like yours.", 'bot', "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80");
+                await addMessageWithTyping("Please visit our website to schedule a consultation directly with MAC.", 'bot');
+                
+                // New button to draft a professional email using Gemini
+                const emailButton = document.createElement('button');
+                emailButton.classList.add('bg-navy', 'hover:bg-darkblue', 'text-white', 'text-sm', 'font-medium', 'py-2', 'px-4', 'rounded-lg', 'transition', 'duration-200', 'flex-shrink-0');
+                emailButton.textContent = '✨ Draft a Professional Email';
+                emailButton.onclick = () => generateProfessionalEmail();
+                quickReplyButtonsContainer.appendChild(emailButton);
+
+                showQuickReplies(["I have another question", "Back to main menu"]);
+                conversationState = 'start';
+            }
+        }
+
+        // Start new conversation
+        async function startNewConversation() {
+            chatMessages.innerHTML = '';
+            await addMessageWithTyping("Hi there! I'm MAC's AI assistant. How can I help you today?", 'bot');
+            showQuickReplies(["I have a question about government contracting.", "I'm interested in a consultation with MAC.", "Tell me more about the free ebook/webinar."]);
+            conversationState = 'start';
+        }
+
+        // Toggle chat window
+        chatbotTrigger.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+            if (chatWindow.classList.contains('active')) {
+                startNewConversation();
+            }
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        // Event listeners
+        sendButton.addEventListener('click', () => handleUserInput(userInput.value));
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleUserInput(userInput.value);
+            }
+        });
+
+        // Auto-resize textarea
+        userInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Initial setup for the chatbot input visibility
+        // On page load, the user input and send button should be visible
+        // The quick replies will appear after the first bot message.
+        userInput.classList.remove('hidden');
+        sendButton.classList.remove('hidden');
+
+    </script>
+</body>
+
+</html>
